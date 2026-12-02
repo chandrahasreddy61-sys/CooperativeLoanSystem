@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Society Member</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: #f3f6fb; color: #1f2937; }
+    .wrap { max-width: 900px; margin: 36px auto; padding: 0 18px; }
+    .card { background: #fff; border-radius: 14px; padding: 28px; box-shadow: 0 8px 28px rgba(15,23,42,.08); }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    .sub { margin: 0 0 24px; color: #64748b; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    label { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 700; }
+    input, textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 11px 12px; font: inherit; background: #fff; }
+    textarea { min-height: 85px; resize: vertical; }
+    .field { margin-bottom: 16px; }
+    .full { grid-column: 1 / -1; }
+    .login-panel { margin-top: 10px; padding: 18px; background: #f8fafc; border: 1px solid #dbe4ef; border-radius: 10px; }
+    .checkline { display: flex; gap: 10px; align-items: center; font-weight: 700; margin-bottom: 12px; }
+    .checkline input { width: auto; }
+    .hint { font-size: 13px; color: #64748b; margin: 0 0 14px; }
+    .actions { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+    .btn { border: 0; border-radius: 8px; padding: 12px 18px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+    .primary { background: #1d4ed8; color: #fff; }
+    .secondary { background: #e2e8f0; color: #1e293b; }
+    .messages { margin-bottom: 18px; }
+    .message { padding: 11px 13px; border-radius: 8px; margin-bottom: 8px; background: #fee2e2; color: #991b1b; }
+    input:disabled { background: #e2e8f0; cursor: not-allowed; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .full { grid-column: auto; } .card { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>Add Society Member</h1>
+      <p class="sub">Enter the member details. You can also create login credentials for the member.</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="messages">
+            {% for category, message in messages %}
+              <div class="message">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('add_member') }}">
+        <div class="grid">
+          <div class="field">
+            <label for="member_number">Member Number *</label>
+            <input id="member_number" name="member_number" required>
+          </div>
+          <div class="field">
+            <label for="full_name">Full Name *</label>
+            <input id="full_name" name="full_name" required>
+          </div>
+          <div class="field">
+            <label for="national_id">National ID *</label>
+            <input id="national_id" name="national_id" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email">
+          </div>
+          <div class="field">
+            <label for="monthly_income">Monthly Income (₹)</label>
+            <input id="monthly_income" name="monthly_income" type="number" min="0" step="0.01" value="0">
+          </div>
+          <div class="field full">
+            <label for="address">Address</label>
+            <textarea id="address" name="address"></textarea>
+          </div>
+          <div class="field">
+            <label for="savings_balance">Savings Balance (₹)</label>
+            <input id="savings_balance" name="savings_balance" type="number" min="0" step="0.01" value="0">
+          </div>
+          <div class="field">
+            <label for="account_age_months">Account Age (months)</label>
+            <input id="account_age_months" name="account_age_months" type="number" min="0" step="1" value="1">
+          </div>
+        </div>
+
+        <section class="login-panel">
+          <label class="checkline" for="create_login">
+            <input id="create_login" name="create_login" type="checkbox" value="yes">
+            Create a login account for this member
+          </label>
+          <p class="hint">If selected, the member can sign in and view only their own applications, loans and repayments.</p>
+          <div class="grid">
+            <div class="field">
+              <label for="login_username">Login Username</label>
+              <input id="login_username" name="login_username" autocomplete="off" disabled>
+            </div>
+            <div class="field">
+              <label for="login_password">Temporary Password</label>
+              <input id="login_password" name="login_password" type="password" minlength="8" autocomplete="new-password" disabled>
+            </div>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">Save Member</button>
+          <a class="btn secondary" href="{{ url_for('members') }}">Cancel</a>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script>
+    const checkbox = document.getElementById('create_login');
+    const username = document.getElementById('login_username');
+    const password = document.getElementById('login_password');
+    function updateLoginFields() {
+      const enabled = checkbox.checked;
+      username.disabled = !enabled;
+      password.disabled = !enabled;
+      username.required = enabled;
+      password.required = enabled;
+    }
+    checkbox.addEventListener('change', updateLoginFields);
+    updateLoginFields();
+  </script>
+</body>
+</html>

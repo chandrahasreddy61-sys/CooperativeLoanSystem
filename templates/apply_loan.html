@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Apply for Loan</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: #1f2937;
+            color: white;
+            padding: 18px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #1f2937;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .full {
+            grid-column: 1 / 3;
+        }
+
+        label {
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #374151;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 11px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .section {
+            grid-column: 1 / 3;
+            margin-top: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5e7eb;
+            color: #1f2937;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .cancel {
+            display: inline-block;
+            margin-left: 10px;
+            padding: 12px 24px;
+            background: #6b7280;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 700px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full,
+            .section {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <div class="navbar">
+
+        <h2>Cooperative Loan Management System</h2>
+
+        <div>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('loans') }}">Loans</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="box">
+
+            <h1>Loan Application</h1>
+
+            <p class="subtitle">
+                Enter the applicant's loan and financial information.
+            </p>
+
+
+            <form method="POST" action="{{ url_for('apply_loan') }}">
+
+                <div class="grid">
+
+                    <h3 class="section">
+                        Applicant & Loan Details
+                    </h3>
+
+
+                    <div class="group">
+
+                        <label>Member</label>
+
+                        <select name="member_id" required>
+
+                            <option value="">
+                                Select Member
+                            </option>
+
+                            {% for member in members %}
+
+                            <option value="{{ member.id }}">
+                                {{ member.member_number }} - {{ member.full_name }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="group">
+
+                        <label>Loan Type</label>
+
+                        <select name="loan_type" required>
+
+                            <option value="">Select Loan Type</option>
+
+                            <option value="Personal">Personal Loan</option>
+
+                            <option value="Education">Education Loan</option>
+
+                            <option value="Agriculture">Agriculture Loan</option>
+
+                            <option value="Business">Business Loan</option>
+
+                            <option value="Emergency">Emergency Loan</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="group">
+
+                        <label>Amount Requested (₹)</label>
+
+                        <input
+                            type="number"
+                            name="amount_requested"
+                            min="1000"
+                            step="0.01"
+                            required>
+
+                    </div>
+
+
+                    <div class="group">
+
+                        <label>Tenure (Months)</label>
+
+                        <input
+                            type="number"
+                            name="tenure_months"
+                            min="1"
+                            max="120"
+                            required>
+
+                    </div>
+
+
+                    <div class="group full">
+
+                        <label>Loan Purpose</label>
+
+                        <textarea
+                            name="purpose"
+                            placeholder="Explain the purpose of the loan"
+                            required></textarea>
+
+                    </div>
+
+
+                    <h3 class="section">
+                        Financial Information
+                    </h3>
+
+
+                    <div class="group">
+
+                        <label>Employment Status</label>
+
+                        <select name="employment_status" required>
+
+                            <option value="">
+                                Select Employment Status
+                            </option>
+
+                            <option value="Salaried">
+                                Salaried
+                            </option>
+
+                            <option value="Self-Employed">
+                                Self-Employed
+                            </option>
+
+                            <option value="Business Owner">
+                                Business Owner
+                            </option>
+
+                            <option value="Farmer">
+                                Farmer
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="group">
+
+                        <label>Monthly Income (₹)</label>
+
+                        <input
+                            type="number"
+                            name="monthly_income"
+                            min="0"
+                            step="0.01"
+                            required>
+
+                    </div>
+
+
+                    <div class="group">
+
+                        <label>Existing Loans</label>
+
+                        <input
+                            type="number"
+                            name="existing_loans_count"
+                            min="0"
+                            value="0"
+                            required>
+
+                    </div>
+
+
+                    <h3 class="section">
+                        Collateral Information
+                    </h3>
+
+
+                    <div class="group full">
+
+                        <label>Collateral Description</label>
+
+                        <textarea
+                            name="collateral_description"
+                            placeholder="Describe collateral, if applicable"></textarea>
+
+                    </div>
+
+
+                    <div class="group">
+
+                        <label>Collateral Value (₹)</label>
+
+                        <input
+                            type="number"
+                            name="collateral_value"
+                            min="0"
+                            step="0.01"
+                            value="0">
+
+                    </div>
+
+                </div>
+
+
+                <div class="buttons">
+
+                    <button type="submit">
+                        Submit Loan Application
+                    </button>
+
+                    <a
+                        class="cancel"
+                        href="{{ url_for('dashboard') }}">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

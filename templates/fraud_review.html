@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Fraud Review</h1>
+
+    <p>Review loan applications flagged by the fraud detection system.</p>
+
+    {% if assessments %}
+
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th>Application ID</th>
+                <th>Member</th>
+                <th>Loan Type</th>
+                <th>Amount</th>
+                <th>Risk Score</th>
+                <th>Risk Level</th>
+                <th>Flags</th>
+                <th>Explanation</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for assessment in assessments %}
+            <tr>
+                <td>{{ assessment.application_id }}</td>
+
+                <td>
+                    {{ assessment.member_number }} -
+                    {{ assessment.full_name }}
+                </td>
+
+                <td>{{ assessment.loan_type }}</td>
+
+                <td>₹{{ assessment.amount_requested }}</td>
+
+                <td>{{ assessment.final_risk_score }}</td>
+
+                <td>
+                    {% if assessment.risk_level == "High" %}
+                        <strong>HIGH</strong>
+                    {% elif assessment.risk_level == "Medium" %}
+                        <strong>MEDIUM</strong>
+                    {% else %}
+                        <strong>LOW</strong>
+                    {% endif %}
+                </td>
+
+                <td>{{ assessment.flags }}</td>
+
+                <td>{{ assessment.explanation }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+
+        <p>No fraud assessments available yet.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

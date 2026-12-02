@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Repayment Management</h2>
+
+    <p>
+        View and process loan repayments.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if repayments %}
+
+    <table class="data-table">
+
+        <thead>
+            <tr>
+                <th>Repayment ID</th>
+                <th>Loan ID</th>
+                <th>Installment</th>
+                <th>Due Date</th>
+                <th>Amount Due</th>
+                <th>Amount Paid</th>
+                <th>Payment Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for repayment in repayments %}
+
+            <tr>
+
+                <td>
+                    {{ repayment.id }}
+                </td>
+
+                <td>
+                    {{ repayment.loan_id }}
+                </td>
+
+                <td>
+                    {{ repayment.installment_number }}
+                </td>
+
+                <td>
+                    {{ repayment.due_date }}
+                </td>
+
+                <td>
+                    ₹{{ "%.2f"|format(repayment.amount_due) }}
+                </td>
+
+                <td>
+                    ₹{{ "%.2f"|format(repayment.amount_paid or 0) }}
+                </td>
+
+                <td>
+                    {{ repayment.payment_date or "-" }}
+                </td>
+
+                <td>
+
+                    {% if repayment.status|lower == "paid" %}
+
+                        <span class="approved">
+                            Paid
+                        </span>
+
+                    {% else %}
+
+                        <span class="pending">
+                            Pending
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    {% if repayment.status|lower != "paid" %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('process_repayment', repayment_id=repayment.id) }}"
+                            onsubmit="return confirm('Record this repayment of ₹{{ '%.2f'|format(repayment.amount_due) }}?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="approve-btn"
+                            >
+                                Pay
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <span>
+                            Completed
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No repayments yet</h3>
+            <p>
+                Repayment schedules will appear here after a loan is approved.
+            </p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

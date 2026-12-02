@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Loans - Cooperative Loan Management System</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: #1f2937;
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #1f2937;
+            margin: 0;
+        }
+
+        .apply-btn {
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+
+            padding: 11px 18px;
+            border-radius: 6px;
+        }
+
+        .apply-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .table-box {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1f2937;
+            color: white;
+            padding: 13px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .pending {
+            color: #92400e;
+            background: #fef3c7;
+            padding: 5px 9px;
+            border-radius: 5px;
+        }
+
+        .approved {
+            color: #166534;
+            background: #dcfce7;
+            padding: 5px 9px;
+            border-radius: 5px;
+        }
+
+        .rejected {
+            color: #991b1b;
+            background: #fee2e2;
+            padding: 5px 9px;
+            border-radius: 5px;
+        }
+
+        .approve-btn {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            background: #16a34a;
+            color: white;
+
+            padding: 7px 12px;
+
+            border-radius: 5px;
+
+            text-decoration: none;
+
+            font-size: 13px;
+        }
+
+        .approve-btn:hover {
+            background: #15803d;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+
+        .empty h3 {
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            margin: 0;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVIGATION BAR -->
+
+    <div class="navbar">
+
+        <h2>
+            Cooperative Loan Management System
+        </h2>
+
+        <div>
+
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('members') }}">
+                Members
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTAINER -->
+
+    <div class="container">
+
+
+        <!-- PAGE HEADER -->
+
+        <div class="header">
+
+            <h1>
+                Loan Applications
+            </h1>
+
+            <a
+                class="apply-btn"
+                href="{{ url_for('apply_loan') }}"
+            >
+                + Apply for Loan
+            </a>
+
+        </div>
+
+
+        <!-- LOAN TABLE -->
+
+        <div class="table-box">
+
+
+            {% if applications %}
+
+
+            <table>
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Member
+                        </th>
+
+                        <th>
+                            Loan Type
+                        </th>
+
+                        <th>
+                            Amount
+                        </th>
+
+                        <th>
+                            Tenure
+                        </th>
+
+                        <th>
+                            Income
+                        </th>
+
+                        <th>
+                            Existing Loans
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Applied On
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for loan in applications %}
+
+
+                    <tr>
+
+
+                        <!-- ID -->
+
+                        <td>
+                            {{ loan.id }}
+                        </td>
+
+
+                        <!-- MEMBER -->
+
+                        <td>
+
+                            <strong>
+                                {{ loan.full_name }}
+                            </strong>
+
+                            <br>
+
+                            <small>
+                                {{ loan.member_number }}
+                            </small>
+
+                        </td>
+
+
+                        <!-- LOAN TYPE -->
+
+                        <td>
+                            {{ loan.loan_type }}
+                        </td>
+
+
+                        <!-- AMOUNT -->
+
+                        <td>
+                            ₹{{ "{:,.2f}".format(loan.amount_requested) }}
+                        </td>
+
+
+                        <!-- TENURE -->
+
+                        <td>
+                            {{ loan.tenure_months }} months
+                        </td>
+
+
+                        <!-- INCOME -->
+
+                        <td>
+                            ₹{{ "{:,.2f}".format(loan.monthly_income) }}
+                        </td>
+
+
+                        <!-- EXISTING LOANS -->
+
+                        <td>
+                            {{ loan.existing_loans_count }}
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+
+                            {% if loan.status|lower == "pending" %}
+
+
+                                <span class="pending">
+                                    Pending
+                                </span>
+
+
+                                <br>
+
+
+                                <a
+                                    class="approve-btn"
+                                    href="{{ url_for('approve_loan', application_id=loan.id) }}"
+                                >
+                                    Approve
+                                </a>
+
+
+                            {% elif loan.status|lower == "approved" %}
+
+
+                                <span class="approved">
+                                    Approved
+                                </span>
+
+
+                            {% elif loan.status|lower == "rejected" %}
+
+
+                                <span class="rejected">
+                                    Rejected
+                                </span>
+
+
+                            {% else %}
+
+
+                                {{ loan.status }}
+
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- APPLIED DATE -->
+
+                        <td>
+                            {{ loan.submitted_at }}
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+            {% else %}
+
+
+            <!-- NO APPLICATIONS -->
+
+            <div class="empty">
+
+                <h3>
+                    No loan applications yet
+                </h3>
+
+                <p>
+                    Start by creating a new loan application.
+                </p>
+
+            </div>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+    </div>
+
+
+</body>
+
+</html>

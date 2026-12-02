@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - Cooperative Loan System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: #1f2937;
+            color: white;
+            padding: 18px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 21px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #dc2626;
+            padding: 9px 16px;
+            border-radius: 6px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .welcome h1 {
+            margin-bottom: 5px;
+            color: #1f2937;
+        }
+
+        .welcome p {
+            color: #6b7280;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin: 0 0 15px 0;
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .menu {
+            margin-top: 30px;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .menu a {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+
+            text-decoration: none;
+            color: #111827;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .menu a:hover {
+            background: #eef2ff;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .menu {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <h2>
+            Cooperative Loan Management System
+        </h2>
+
+        <a class="logout" href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+
+    <div class="container">
+
+        <div class="welcome">
+
+            <h1>Dashboard</h1>
+
+            <p>
+                Welcome to the Cooperative Society Loan Management System.
+            </p>
+
+        </div>
+
+
+       <div class="cards">
+
+    <div class="card">
+        <h3>Total Members</h3>
+
+        <div class="number">
+            {{ stats.members }}
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h3>Total Applications</h3>
+
+        <div class="number">
+            {{ stats.applications }}
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h3>Pending Applications</h3>
+
+        <div class="number">
+            {{ stats.pending }}
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h3>Approved Loans</h3>
+
+        <div class="number">
+            {{ stats.approved }}
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h3>Total Disbursed</h3>
+
+        <div class="number">
+            ₹{{ "%.2f"|format(stats.total_disbursed) }}
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h3>Total Outstanding</h3>
+
+        <div class="number">
+            ₹{{ "%.2f"|format(stats.total_outstanding) }}
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h3>Total Repaid</h3>
+
+        <div class="number">
+            ₹{{ "%.2f"|format(stats.total_repaid) }}
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h3>Pending Repayments</h3>
+
+        <div class="number">
+            {{ stats.pending_repayments }}
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h3>High-Risk Applications</h3>
+
+        <div class="number">
+            {{ stats.high_risk }}
+        </div>
+    </div>
+
+</div>
+
+        <div class="menu">
+
+            <a href="{{ url_for('members') }}">
+                👥 Members
+            </a>
+
+            <a href="{{ url_for('loans') }}">
+                💰 Loan Applications
+            </a>
+
+            <a href="{{ url_for('apply_loan') }}">
+                📝 Apply for Loan
+            </a>
+
+            <a href="{{ url_for('fraud_review') }}">
+                🔍 Fraud Detection
+            </a>
+
+            <a href="{{ url_for('repayments') }}">
+                💳 Repayments
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

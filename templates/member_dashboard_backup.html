@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Member Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+    <div>
+      <h2 class="mb-1">Member Dashboard</h2>
+      {% if member %}
+        <p class="text-muted mb-0">Welcome, {{ member['full_name'] }}{% if member['member_number'] %} · Member ID: {{ member['member_number'] }}{% endif %}</p>
+      {% else %}
+        <p class="text-muted mb-0">Your login needs to be linked to a member record.</p>
+      {% endif %}
+    </div>
+    {% if member %}
+      <a class="btn btn-primary" href="{{ url_for('apply_loan') }}">Apply for a Loan</a>
+    {% endif %}
+  </div>
+
+  {% if not member %}
+    <div class="alert alert-warning" role="alert">
+      <strong>Account link required.</strong> Your login account is not linked to a record in the members table. Please ask an administrator to link this account before applying for a loan or viewing your account details.
+    </div>
+  {% else %}
+    <div class="row g-3 mb-4">
+      <div class="col-md-3 col-sm-6"><div class="card h-100"><div class="card-body"><div class="text-muted small">My Applications</div><div class="fs-3 fw-bold">{{ stats.applications }}</div></div></div></div>
+      <div class="col-md-3 col-sm-6"><div class="card h-100"><div class="card-body"><div class="text-muted small">Pending Applications</div><div class="fs-3 fw-bold">{{ stats.pending }}</div></div></div></div>
+      <div class="col-md-3 col-sm-6"><div class="card h-100"><div class="card-body"><div class="text-muted small">My Loans</div><div class="fs-3 fw-bold">{{ stats.loans }}</div></div></div></div>
+      <div class="col-md-3 col-sm-6"><div class="card h-100"><div class="card-body"><div class="text-muted small">Outstanding Balance</div><div class="fs-3 fw-bold">₹{{ '%.2f'|format(stats.outstanding|float) }}</div></div></div></div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center"><strong>My Recent Applications</strong><a href="{{ url_for('loans') }}">View all</a></div>
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead><tr><th>Application</th><th>Loan Type</th><th>Amount Requested</th><th>Status</th></tr></thead>
+          <tbody>
+          {% for application in applications %}
+            <tr>
+              <td>#{{ application['id'] }}</td>
+              <td>{{ application['loan_type'] or 'Loan' }}</td>
+              <td>₹{{ '%.2f'|format(application['amount_requested']|float) }}</td>
+              <td>{{ application['status'] or 'Pending' }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="4" class="text-center text-muted py-3">You have not submitted any applications yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center"><strong>My Loans</strong><a href="{{ url_for('repayments') }}">View repayments</a></div>
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead><tr><th>Loan</th><th>Principal</th><th>EMI</th><th>Outstanding</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+          {% for loan in loans %}
+            <tr>
+              <td>#{{ loan['id'] }}</td>
+              <td>₹{{ '%.2f'|format(loan['principal_amount']|float) }}</td>
+              <td>₹{{ '%.2f'|format(loan['emi_amount']|float) }}</td>
+              <td>₹{{ '%.2f'|format(loan['outstanding_amount']|float) }}</td>
+              <td>{{ loan['status'] }}</td>
+              <td><a href="{{ url_for('loan_details', loan_id=loan['id']) }}">Details</a></td>
+            </tr>
+          {% else %}
+            <tr><td colspan="6" class="text-center text-muted py-3">No loans have been issued to you yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><strong>Upcoming / Recent Repayments</strong></div>
+      <div class="table-responsive">
+        <table class="table table-striped mb-0">
+          <thead><tr><th>Due Date</th><th>Loan</th><th>Amount Due</th><th>Amount Paid</th><th>Status</th></tr></thead>
+          <tbody>
+          {% for repayment in repayments %}
+            <tr>
+              <td>{{ repayment['due_date'] }}</td>
+              <td>₹{{ '%.2f'|format(repayment['principal_amount']|float) }}</td>
+              <td>₹{{ '%.2f'|format(repayment['amount_due']|float) }}</td>
+              <td>₹{{ '%.2f'|format(repayment['amount_paid']|float) }}</td>
+              <td>{{ repayment['status'] }}</td>
+            </tr>
+          {% else %}
+            <tr><td colspan="5" class="text-center text-muted py-3">No repayment schedule is available yet.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
